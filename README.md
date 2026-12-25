@@ -55,7 +55,7 @@ Verify all 24 mocked regression tests pass locally with zero cloud setup (requir
 node gas/run-tests-local.js
 ```
 
-### 3. Install the agent skills
+### 3. Install the agent skills & attach your resume
 
 Copy `skills/` into your agent's skills directory (Antigravity, Codex, or Claude Code):
 
@@ -69,27 +69,23 @@ cp -r skills/evidence-led-job-search skills/recruitment-tracker ~/.agents/skills
 Copy-Item -Recurse skills\evidence-led-job-search, skills\recruitment-tracker "$HOME\.agents\skills\"
 ```
 
-Then copy the local candidate profile template (gitignored so personal data is never committed):
+No manual template editing required — start a chat with your agent, attach your resume (plus any cover letters or portfolio links), and say:
 
+> *"Use evidence-led-job-search to audit my resume, set up my profile and tracker sheets, and start my job search."*
+
+The agent will automatically ask only for missing preferences (location, availability, work rights, timezone), generate your gitignored `candidate-profile.md`, and provision your private `Board` + `Research` and `Automation State` Google Sheets.
+
+### 4. Optional: deploy background Apps Script (`gas/`)
+
+Want zero-token 4-hour Gmail sync and daily 304 ETag vacancy monitoring? Ask your agent to deploy `gas/` (or push it yourself via `clasp` — see [SETUP.md](SETUP.md)):
 ```bash
-cp templates/candidate-profile.example.md candidate-profile.md
+npm i -g @google/clasp
+clasp login
+cd gas
+clasp create --type standalone --title "Evidence-Led Job Search OS"
+clasp push
 ```
-
-### 4. Create your private Google Sheets & deploy Apps Script
-
-1. Create two **private** Google Sheets in Drive:
-   - **Application Tracker**: import `templates/board-template.csv` as `Board` and `templates/research-template.csv` as `Research`.
-   - **Automation State**: leave blank (Apps Script auto-provisions `Config`, `Processed`, `Queue`, `VacancyCache`, `RunLog`, and `Dashboard`).
-2. Push `gas/` to Google Apps Script via `clasp` (or copy manually — see [SETUP.md](SETUP.md)):
-   ```bash
-   npm i -g @google/clasp
-   clasp login
-   cd gas
-   clasp create --type standalone --title "Evidence-Led Job Search OS"
-   clasp push
-   ```
-3. In Apps Script **Project Settings → Script Properties**, set `STATE_SPREADSHEET_ID` and `TRACKER_SPREADSHEET_ID` (all safety gates default to `DRY_RUN=true`).
-4. Run `initializeAutomationState()`, `runAllTests()`, and `runGmailPipeline()` manually to verify your dry-run output before enabling live writes or scheduled triggers.
+Set `STATE_SPREADSHEET_ID` and `TRACKER_SPREADSHEET_ID` in Apps Script **Project Settings → Script Properties**, then run `initializeAutomationState()`, `runAllTests()`, and `runGmailPipeline()` in `DRY_RUN=true` before enabling live writes or scheduled triggers.
 
 > **Note:** Live tracker writes, scheduled triggers, Gmail label modifications, and direct Gemini API calls are all **disabled by default**. See [SETUP.md](SETUP.md) for staged activation and pause/removal instructions.
 
