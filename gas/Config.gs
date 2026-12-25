@@ -18,8 +18,8 @@ var DEFAULT_CONFIG = Object.freeze({
   // Reporting timezone (override via ScriptProperties REPORTING_TIMEZONE; source timezones retained)
   REPORTING_TIMEZONE: 'UTC',
 
-  // AI orchestration mode: 'ANTIGRAVITY_QUEUE' | 'GEMINI_API' | 'DISABLED'
-  AI_MODE: 'ANTIGRAVITY_QUEUE',
+  // AI orchestration mode: 'AGENT_QUEUE' (alias 'ANTIGRAVITY_QUEUE') | 'GEMINI_API' | 'DISABLED'
+  AI_MODE: 'AGENT_QUEUE',
   GEMINI_ENABLED: false,
   GEMINI_MODEL: 'gemini-2.5-flash',
   GEMINI_ENDPOINT_BASE: 'https://generativelanguage.googleapis.com/v1beta/models',

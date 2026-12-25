@@ -57,9 +57,15 @@ node gas/run-tests-local.js
 
 ### 3. Install the agent skills & attach your resume
 
-Copy `skills/` into your agent's skills directory (Antigravity, Codex, or Claude Code):
+Copy `skills/` into your agent's skills directory (works with Antigravity, Claude Code, Codex, and any Agent Skills-compatible client):
 
-**macOS / Linux:**
+| Agent | Skills Directory |
+| --- | --- |
+| **Antigravity / Shared** | `~/.agents/skills/` |
+| **Claude Code** | `~/.claude/skills/` |
+| **Codex** | `~/.codex/skills/` |
+
+**macOS / Linux (example for `~/.agents/skills/`):**
 ```bash
 cp -r skills/evidence-led-job-search skills/recruitment-tracker ~/.agents/skills/
 ```
@@ -127,7 +133,7 @@ Set `STATE_SPREADSHEET_ID` and `TRACKER_SPREADSHEET_ID` in Apps Script **Project
 - **Evidence-Led Case Board**: Built around candid resume auditing, multi-lane resume tracks, honest lateralizing without fabrication, and ghost-job/broken-portal filtering.
 - **Historical Evidence Deduplication**: Matches embedded rich-text Gmail links, message/thread IDs, dates, and existing manual notes so historical overlap never creates duplicate notes with different wording.
 - **Official Vacancy Monitoring**: Tracks official employer URLs from `Research` with conditional `If-None-Match` / `If-Modified-Since` (`304`) caching and material-change detection.
-- **Optional Gemini API**: Disabled by default (`AI_MODE=ANTIGRAVITY_QUEUE`, `GEMINI_ENABLED=false`). Never calls the model when `Queue` is empty; strictly enforces per-run request and token caps.
+- **Optional Gemini API**: Disabled by default (`AI_MODE=AGENT_QUEUE`, `GEMINI_ENABLED=false`). Never calls the model when `Queue` is empty; strictly enforces per-run request and token caps.
 - **Built-In Usage & Safety Dashboard**: Auto-provisioned `Dashboard` tab with live Google Sheets formulas tracking runs, noise drops, 304 cache hits, queue health, token spend, and errors.
 
 ---
@@ -149,7 +155,7 @@ Set `STATE_SPREADSHEET_ID` and `TRACKER_SPREADSHEET_ID` in Apps Script **Project
 | `ALLOW_LIVE_WRITES` | `false` | Second interlock required before any production sheet write |
 | `ALLOW_TRIGGER_INSTALL` | `false` | Blocks `installTriggers()` until dry-run approval |
 | `ALLOW_GMAIL_LABEL_WRITES` | `false` | Keeps Gmail strictly `gmail.readonly` (no `gmail.modify` or `gmail.send` scopes) |
-| `AI_MODE` | `ANTIGRAVITY_QUEUE` | Routes ambiguous items to your AI agent via private `Queue` tab |
+| `AI_MODE` | `AGENT_QUEUE` | Routes ambiguous items to your AI agent via private `Queue` tab (`ANTIGRAVITY_QUEUE` also supported as alias) |
 | `GEMINI_ENABLED` | `false` | Zero paid Gemini API calls unless explicitly enabled |
 
 ---

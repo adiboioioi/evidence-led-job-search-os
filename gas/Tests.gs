@@ -450,7 +450,7 @@ function testPostWriteVerificationFailureBlocksCheckpoint() {
 function testPrivateSheetsProposalHandoffEndToEnd() {
   var stateSs = createMockStateSheet_();
   var prodSs = createMockTrackerSheet_();
-  var cfg = testCfg_({ DRY_RUN: false, ALLOW_LIVE_WRITES: true, AI_MODE: 'ANTIGRAVITY_QUEUE', GEMINI_ENABLED: false });
+  var cfg = testCfg_({ DRY_RUN: false, ALLOW_LIVE_WRITES: true, AI_MODE: 'AGENT_QUEUE', GEMINI_ENABLED: false });
   withMocks_({ SpreadsheetApp: { openById: function (id) { return id === stateSs.getId() ? stateSs : prodSs; }, flush: function () {} } }, function () {
     ensureStateSchema_(stateSs, cfg);
     var row = readTrackerBoardIndex('PRIMARY_BOARD', cfg)[0];
@@ -512,6 +512,9 @@ function testAiNeverCalledWhenQueueEmptyOrAntigravityMode() {
   withMocks_({ SpreadsheetApp: { openById: function () { return stateSs; } }, UrlFetchApp: { fetch: function () { throw new Error('Must not call'); } } }, function () {
     var r = processPendingQueue({ cfg: testCfg_({ AI_MODE: 'GEMINI_API', GEMINI_ENABLED: true, GEMINI_API_KEY: 'k' }), stateSs: stateSs });
     assertEqual_(r.aiRequests, 0, '0 AI calls when empty');
+    enqueuePendingItem(stateSs, { itemType: 'GMAIL_TRIAGE', trackerKey: 'PRIMARY_BOARD', sourceId: 'm-ag', sanitizedContext: {} });
+    assertEqual_(processPendingQueue({ cfg: testCfg_({ AI_MODE: 'AGENT_QUEUE' }), stateSs: stateSs }).aiRequests, 0, '0 AI calls in AGENT_QUEUE');
+    assertEqual_(processPendingQueue({ cfg: testCfg_({ AI_MODE: 'ANTIGRAVITY_QUEUE' }), stateSs: stateSs }).aiRequests, 0, '0 AI calls in legacy ANTIGRAVITY_QUEUE alias');
   });
 }
 
@@ -613,7 +616,7 @@ function testPrematureVerifiedCheckpointRepairedWithoutDeletingData() {
 
 function testVerifiedCheckpointAdvancesAfterAllGmailItemsResolved() {
   var ss = createMockStateSheet_();
-  var cfg = testCfg_({ DRY_RUN: false, ALLOW_LIVE_WRITES: true, AI_MODE: 'ANTIGRAVITY_QUEUE', GEMINI_ENABLED: false });
+  var cfg = testCfg_({ DRY_RUN: false, ALLOW_LIVE_WRITES: true, AI_MODE: 'AGENT_QUEUE', GEMINI_ENABLED: false });
   ensureStateSchema_(ss, cfg);
   setStateValue(ss, GMAIL_INGESTION_CHECKPOINT_KEY, '2026-12-25T14:20:00.000Z', 'Ingested');
   enqueuePendingItem(ss, { itemType: 'JOB_ALERT_REVIEW', trackerKey: 'PRIMARY_BOARD', sourceId: 'm-1', sanitizedContext: { eventDateUtc: '2026-12-23T01:00:00.000Z' } });

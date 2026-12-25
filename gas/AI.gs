@@ -192,9 +192,9 @@ function processPendingQueue(options) {
     return metrics;
   }
 
-  // Default mode: retain Antigravity for AI analysis of Queue items
+  // Default mode: retain external AI agent (Antigravity / Claude Code / Codex) for Queue analysis
   if (cfg.AI_MODE !== 'GEMINI_API' || !cfg.GEMINI_ENABLED) {
-    metrics.skippedReason = sheetHandoff.processed > 0 ? 'SHEETS_PROPOSALS_PROCESSED_ANTIGRAVITY_ACTIVE' : 'ANTIGRAVITY_HANDOFF_ACTIVE';
+    metrics.skippedReason = sheetHandoff.processed > 0 ? 'SHEETS_PROPOSALS_PROCESSED_AGENT_ACTIVE' : 'AGENT_HANDOFF_ACTIVE';
     metrics.durationMs = Date.now() - startMs;
     appendUsageMetrics(stateSs, metrics);
     return metrics;

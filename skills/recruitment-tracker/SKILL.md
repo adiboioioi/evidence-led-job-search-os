@@ -14,7 +14,7 @@ description: Sync verified recruitment emails and sent follow-ups from Gmail int
 
 ## 1. Private Sheets Queue Handoff Workflow
 
-When Google Apps Script handles deterministic Gmail ingestion (`AI_MODE=ANTIGRAVITY_QUEUE`):
+When Google Apps Script handles deterministic Gmail ingestion (`AI_MODE=AGENT_QUEUE`):
 
 1. Read `Queue` rows where `Status` is `PENDING` or due `RETRY` from the private Automation State spreadsheet.
 2. Inspect each item's `SanitizedContextJson` (redacted metadata, source timezone, candidate `leadId`s, and `rowHash`) alongside the live `Board` row and original Gmail message if needed.

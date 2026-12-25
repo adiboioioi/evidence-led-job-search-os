@@ -41,7 +41,7 @@ In **Project Settings → Script Properties**, add:
 | `ALLOW_LIVE_WRITES` | `false` | Blocks live writes until dry-run approval |
 | `ALLOW_TRIGGER_INSTALL` | `false` | Blocks `installTriggers()` until approved |
 | `ALLOW_GMAIL_LABEL_WRITES` | `false` | Keeps Gmail ingestion strictly `gmail.readonly` |
-| `AI_MODE` | `ANTIGRAVITY_QUEUE` | Uses private Sheets handoff to your AI coding agent |
+| `AI_MODE` | `AGENT_QUEUE` | Uses private Sheets handoff to any AI agent (`ANTIGRAVITY_QUEUE` also accepted) |
 | `GEMINI_ENABLED` | `false` | Disables direct Gemini API calls |
 
 ## 4. Initialize, Test & Dry-Run
