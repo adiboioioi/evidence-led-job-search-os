@@ -1,0 +1,14 @@
+# Local candidate & tracker secrets (never commit)
+*.local.md
+*.local.json
+candidate-profile.md
+.clasp.json
+.clasprc.json
+.env
+.env.*
+.agents/state/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+node_modules/
