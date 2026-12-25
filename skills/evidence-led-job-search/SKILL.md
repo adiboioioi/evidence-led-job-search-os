@@ -46,8 +46,16 @@ When the user provides resumes, cover letters, work samples, or portfolio links:
 
 1. Read existing `Board` and `Research` tabs first so you never create duplicates or overwrite manual notes, statuses, formulas, or formatting.
 2. Search across the user's target geographies, target compensation, and adjacent roles they may not have considered.
-3. Use aggregators and job alerts for discovery only; always verify on the **official employer careers portal** or authorized ATS.
-4. Actively filter out **ghost jobs**, stale listings, expired deadlines, and broken application portals. Distinguish "page readable" from "submission verified" (never submit a form or create an account to test).
+3. **Avoid single-ATS bias (source diversity)**: Do not restrict searches to Greenhouse or whichever ATS exposes the easiest public JSON API. Explicitly cover multiple hiring systems and direct portals relevant to the target market:
+   - Global & enterprise ATS: Workday, SuccessFactors, Taleo, SmartRecruiters, iCIMS, Lever, Ashby, Greenhouse.
+   - Direct corporate, banking, utility, transport, university, and public-sector careers portals.
+   - Local job boards and aggregators (e.g., LinkedIn, Indeed, regional boards) for discovery, then cross-check on the employer's official site.
+4. **Verify without silently dropping strong non-API leads**:
+   - Prefer direct official employer or ATS URLs as verified leads.
+   - For JS-rendered portals (e.g., Workday, SuccessFactors, Taleo), use a browser tool when available to verify live status, location, eligibility, and closing date.
+   - If no browser is available to inspect a JS-rendered portal, do **not** silently discard strong regional leads just to return an API-only batch. List them separately as `Watchlist` / `Unverified — needs portal check` with the discovery source clearly labeled.
+5. **Disclose coverage bias**: If verified results skew heavily toward a single ATS (e.g., all Greenhouse) or leave major local employers unchecked, state that gap explicitly in the report.
+6. Actively filter out **ghost jobs**, stale listings, expired deadlines, and broken application portals. Distinguish "page readable" from "submission verified" (never submit a form or create an account to test).
 
 ## 3. Verify Each Opportunity (Case-Board Criteria)
 
