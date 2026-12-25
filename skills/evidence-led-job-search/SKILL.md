@@ -31,7 +31,10 @@ If `candidate-profile.md` or the user's tracker spreadsheets do not exist yet, b
    - Create a private **Automation State** spreadsheet (blank; Apps Script provisions `Config`, `Processed`, `Queue`, `VacancyCache`, `RunLog`, `Dashboard`).
    - Save both spreadsheet IDs into local `candidate-profile.md`.
    - If no Sheets CLI is connected, guide the user to import the two CSV templates and paste the sheet IDs once.
-5. **Optional background automation (`gas/`)**: If the user wants automated 4-hour Gmail sync and daily vacancy monitoring, offer to deploy `gas/` to their own Google account via `clasp` with `DRY_RUN=true`. Pause for their one-time Google OAuth approval and dry-run review before enabling live writes or scheduled triggers.
+5. **Optional background automation (`gas/`)**: If the user wants automated 4-hour Gmail sync and daily vacancy monitoring, offer to deploy `gas/` to their own Google account with safe defaults (`DRY_RUN=true`, `ALLOW_LIVE_WRITES=false`, `ALLOW_TRIGGER_INSTALL=false`, `ALLOW_GMAIL_LABEL_WRITES=false`, `AI_MODE=AGENT_QUEUE`, `GEMINI_ENABLED=false`):
+   - **Preferred (`clasp`)**: use `clasp` if installed/authorized.
+   - **Fallback (browser-assisted setup)**: if `clasp` is unavailable and a browser tool is available, request browser access to `script.google.com`. Pause immediately for the user to **sign in to Google** and later to approve **OAuth consent** (`Review permissions` → `Allow`) themselves — never ask for passwords or bypass consent screens. Then create/open the Apps Script project, enable `appsscript.json`, configure Script Properties, copy all `gas/` files verbatim, and run `initializeAutomationState()`, `runAllTests()`, and `runGmailPipeline()`.
+   - Stop after presenting the dry-run report; never enable live writes or scheduled triggers without explicit user approval.
 
 ## 1. Resume & Materials Audit
 

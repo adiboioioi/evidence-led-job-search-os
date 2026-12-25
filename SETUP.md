@@ -23,6 +23,14 @@ clasp create --type standalone --title "Evidence-Led Job Search Automation"
 clasp push
 ```
 
+### Or Browser-Assisted Setup (AI Agent)
+If `clasp` is not installed and your agent has a browser tool (e.g., Antigravity's browser subagent):
+1. Ask your agent to request browser access to [script.google.com](https://script.google.com).
+2. Sign in to your Google account yourself when prompted (the agent pauses and never enters credentials).
+3. The agent creates or opens your Apps Script project, enables `appsscript.json`, sets Script Properties (`DRY_RUN=true` and all safety gates locked), copies all `gas/` files, and saves.
+4. Approve the one-time Google OAuth consent screen (`Review permissions` → `Allow`) yourself when the first function runs.
+5. The agent executes `initializeAutomationState()`, `runAllTests()`, and `runGmailPipeline()` and stops after reporting the dry-run results.
+
 ### Or Manual Copy
 1. Open [script.google.com](https://script.google.com) → **New project**.
 2. In **Project Settings**, enable **Show "appsscript.json" manifest file in editor**.
